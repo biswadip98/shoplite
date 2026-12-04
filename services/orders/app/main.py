@@ -11,7 +11,7 @@ CATALOG_URL = os.getenv("CATALOG_URL", "http://localhost:8001")
 
 class OrderRequest(BaseModel):
     product_id: int
-    quantity: int = Field(default=1, ge=1)
+    quantity: int = Field(default=1, ge=0)
 
 
 class Order(OrderRequest):
