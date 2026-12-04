@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from slugify import slugify
 
 
 class Product(BaseModel):
@@ -25,3 +26,8 @@ def health() -> dict[str, str]:
 @app.get("/products")
 def list_products() -> list[Product]:
     return PRODUCTS
+
+
+@app.get("/products/by-slug/{slug}")
+def products_by_slug(slug: str) -> list[Product]:
+    return [product for product in PRODUCTS if slugify(product.name) == slug]
