@@ -1,3 +1,5 @@
+import time
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -27,6 +29,13 @@ def test_create_order(known_products):
     assert body["product_id"] == 1
     assert body["quantity"] == 2
     assert body["id"] >= 1
+
+
+def test_order_is_fast(known_products):
+    start = time.perf_counter()
+    response = client.post("/orders", json={"product_id": 1})
+    assert response.status_code == 201
+    assert time.perf_counter() - start < 0.05
 
 
 def test_unknown_product(known_products):

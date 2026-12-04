@@ -1,4 +1,6 @@
 import os
+import random
+import time
 from itertools import count
 from typing import Annotated
 
@@ -32,6 +34,11 @@ def get_product_ids() -> set[int]:
         raise HTTPException(status_code=503, detail="catalog unavailable") from error
 
 
+def reserve_stock() -> None:
+    """Stand-in for a warehouse call with uneven latency."""
+    time.sleep(random.uniform(0, 0.25))
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -43,4 +50,5 @@ def create_order(
 ) -> Order:
     if order.product_id not in product_ids:
         raise HTTPException(status_code=404, detail="unknown product")
+    reserve_stock()
     return Order(id=next(order_ids), **order.model_dump())
