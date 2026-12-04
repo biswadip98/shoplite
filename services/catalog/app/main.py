@@ -9,7 +9,7 @@ class Product(BaseModel):
 
 
 PRODUCTS = [
-    Product(id=1, name="Coffee mug", price_cents=1200),
+    Product(id=1, name="Coffee mug", price_cents=1250),
     Product(id=2, name="Notebook", price_cents=650),
     Product(id=3, name="Sticker pack", price_cents=400),
 ]
