@@ -7,6 +7,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 CATALOG_URL = os.getenv("CATALOG_URL", "http://localhost:8001")
+ORDER_CURRENCY = os.environ["ORDER_CURRENCY"]
 
 
 class OrderRequest(BaseModel):
@@ -16,6 +17,7 @@ class OrderRequest(BaseModel):
 
 class Order(OrderRequest):
     id: int
+    currency: str = ORDER_CURRENCY
 
 
 app = FastAPI(title="orders")
